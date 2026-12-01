@@ -1,0 +1,162 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sd}{\operatorname{sd}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Exact discrimination bounds for strictly proper scores on finite precipitation trajectories}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Motivated by the open question on strict propriety and discrimination raised by Pic et al.\ (2025), we study a precisely specified finite-outcome version of the problem. We give an exact score-table extension construction and characterize the maximum balanced standardized expected score difference between two strictly positive candidate distributions. A deterministic summary preserves this optimum exactly when its cells preserve the likelihood ratio. In a synthetic four-day rainfall example, marginal wet-day probabilities and total wet-day counts agree, but dry-spell risks differ substantially. The construction connects established convex interpolation and binary-experiment theory to forecast verification; it does not resolve the broader open question or claim novelty for those underlying theories.
+\end{abstract}
+
+\section{Question and notation}
+Proper scores and their transformations are widely used to compare probabilistic weather forecasts \cite{gr,pic,alex}. Pic et al.\ \cite{pic}, conclusion, identify as open the theoretical trade-off between strict propriety and discrimination. We distinguish a finite, pair-specific optimization from the universal choice of a score before an operational evaluation.
+
+Let the finite outcome space have $k\ge2$ elements, e.g.\ binary precipitation paths. Write $p$ for a probability vector, $S(p)$ for the vector of losses across verifying outcomes, and $p\cdot S(q)$ for expected loss under truth $p$ and report $q$. Strict propriety means
+\[
+ p\cdot(S(q)-S(p))>0\quad(p\ne q).
+\]
+Here discrimination means a standardized expected score difference under specified stationary candidate laws. It is not the discrimination component of a calibration decomposition, ROC AUC, or the ratio of predictable components used in seasonal forecasting.
+
+\section{Exact extension of a finite score table}
+\begin{theorem}
+For distinct forecasts $p_1,\ldots,p_m$ ($m\ge2$) and finite real score rows $s_1,\ldots,s_m$, a globally strictly proper score $S$ with $S(p_i)=s_i$ exists if and only if
+\[
+ g_{ij}=p_i\cdot(s_j-s_i)>0\quad(i\ne j).
+\]
+It may be chosen smooth on the simplex, including its boundary.
+\end{theorem}
+\begin{proof}
+Necessity is the definition. Choose
+$0<\epsilon<\min_{i\ne j}g_{ij}/\|p_i-p_j\|^2$.
+Write $\mathbf1$ for the all-ones vector and set
+\[
+ a_i=-s_i-\epsilon(2p_i-\|p_i\|^2\mathbf1),\qquad
+ F(r)=\epsilon\|r\|^2+\max_i a_i\cdot r.
+\]
+At $p_i$ the $i$-th affine term wins uniquely, since
+$(a_i-a_j)\cdot p_i=g_{ij}-\epsilon\|p_i-p_j\|^2>0$.
+For any subgradient $v_r\in\partial F(r)$ define the score at outcome $y$ by
+\[
+ S(r,y)=-F(r)-v_r\cdot(e_y-r).
+\]
+The excess expected loss under truth $p$ is
+$F(p)-F(q)-v_q\cdot(p-q)\ge\epsilon\|p-q\|^2$.
+At $p_i$ direct substitution gives $S(p_i)=s_i$.
+
+To obtain the smooth version, convolve the maximum of the affine terms with a symmetric smooth compactly supported probability kernel of sufficiently small radius. Each winning term stays uniquely active in a neighborhood of its forecast, and the kernel has zero mean, so its convolution agrees there with that affine term. Convolution preserves convexity. Adding the same quadratic term retains the strict lower bound and all prescribed score rows.
+\end{proof}
+
+This is a scoring-specific consequence of established convex representation and interpolation theory \cite{gr,taylor,frongillo}. In particular, if a transformed proper score separates every pair of a fixed finite forecast collection strictly in expectation under each member as truth, a full strictly proper score can reproduce its entire pointwise score table. Thus strictness alone need not reduce discrimination on that collection. If a pair ties, exact reproduction is impossible; adding a vanishing positive Brier component gives convergence of nondegenerate standardized differences, not exact equality in the tied case.
+
+\section{Sharp balanced two-sided discrimination}
+For distinct strictly positive $p,q$, write $d=S(q)-S(p)$, and define
+\[
+ A_S=\frac{p\cdot d}{\sd_p(d)},\qquad
+ B_S=\frac{-q\cdot d}{\sd_q(d)}.
+\]
+Both are positive for strict $S$. Full support and strictness ensure nonzero variances.
+\begin{theorem}
+The maximum of $\min(A_S,B_S)$ over all finite globally strictly proper scores is
+\begin{equation}
+ D_*(p,q)=\sqrt{\frac{M}{1-M}},\qquad
+ M=\max_{0\le\lambda\le1}
+ \lambda(1-\lambda)\sum_y
+ \frac{(p_y-q_y)^2}{(1-\lambda)p_y+\lambda q_y}.
+ \label{eq:main}
+\end{equation}
+The maximum is attained, even among smooth strictly proper scores.
+\end{theorem}
+\begin{proof}
+Put $h=p-q$. Strictness implies $p\cdot d>0>q\cdot d$; normalize $h\cdot d=1$ by positive scaling. For fixed $d$ modulo constants, let $s=\sd_p(d)$ and $t=\sd_q(d)$. Adding a constant does not change either variance or the contrast. The best balanced ratio over such constants is $1/(s+t)$, attained when $p\cdot d=s/(s+t)$. Any such vector is the score difference of a globally strictly proper rule by Theorem 1, using the rows $0,d$ at $p,q$.
+
+It remains to minimize $(s+t)^2$ under $h\cdot d=1$. Cauchy--Schwarz gives the identity
+\[
+ (s+t)^2=\min_{0<\lambda<1}
+ \left(\frac{s^2}{\lambda}+\frac{t^2}{1-\lambda}\right).
+\]
+For fixed $\lambda$ set $m=(1-\lambda)p+\lambda q$ and $J=\sum_y h_y^2/m_y$. The variance identity for mixtures is
+\[
+ \operatorname{Var}_m(d)=(1-\lambda)s^2+\lambda t^2
+ +\lambda(1-\lambda)(h\cdot d)^2.
+\]
+Since $\sum_y h_y=0$, another Cauchy--Schwarz inequality gives
+\[
+ 1=(h\cdot d)^2\le J\operatorname{Var}_m(d).
+\]
+Equality is attained at $d_y=h_y/(m_yJ)$ plus a constant. Hence for fixed $\lambda$ the minimum of the variance quotient is
+\[
+ \frac{1}{\lambda(1-\lambda)J}-1.
+\]
+Taking the joint infimum gives $1/M-1$. The identity
+\[
+ 1-\lambda(1-\lambda)J=\sum_y p_y q_y/m_y>0
+\]
+and compactness give $M<1$. Distinctness gives $M>0$; its maximizer is interior because the endpoints yield zero. The minimizing vector at that maximizer, shifted to balance the two ratios, has the required strict signs. Theorem 1 supplies an attaining smooth strict score.
+\end{proof}
+
+The optimization over score-difference vectors is related to the minimax probability machine \cite{mpm}. The expression for $M$ is the maximum squared maximal correlation of the binary experiment with conditional output distributions $p,q$ as its class prior varies; chi-square contraction and binary experiment theory are established \cite{reid,sason}. Our emphasis is the exact attainment within globally strictly proper forecast scores, not a claim to invent these optimization principles.
+
+\section{Deterministic aggregation}
+\begin{corollary}
+Let $T$ be a deterministic summary of the outcome, and denote its pushforward laws by $p_T,q_T$. Define $D_*(p_T,q_T)=0$ if they coincide. Then $D_*(p_T,q_T)\le D_*(p,q)$, with equality if and only if $p_y/q_y$ is constant within each cell of $T$.
+\end{corollary}
+\begin{proof}
+For each interior $\lambda$, cellwise Cauchy--Schwarz gives
+\[
+ \sum_C \frac{(\sum_{y\in C}h_y)^2}{\sum_{y\in C}m_y}
+ \ \le\ \sum_y h_y^2/m_y.
+\]
+Equality requires $h_y/m_y$ constant in each cell, equivalent to constancy of $p_y/q_y$. Take maxima over $\lambda$. If the aggregated laws differ, their maximizing prior is interior, so equality of maxima requires equality in the cellwise inequality. If they coincide, their bound is zero whereas the full bound is positive. Conversely the stated condition gives equality for every prior.
+\end{proof}
+
+There is also a different, universal obstruction. Suppose a nonconstant linear summary of a full simplex has a nontrivial fiber through an interior truth $p$. Pick $q\ne p$ in that fiber. A globally strict score has positive expected excess at $q$ under $p$. By continuity at $p$, reports $q_\delta\to p$ with differing summaries eventually have smaller expected full-score excess than $q$, whereas a strictly proper summary score prefers $q$ to $q_\delta$. Thus exact preservation of all strict feature rankings is impossible in this setting. This does not contradict exact extension on fixed finite collections.
+
+\section{Rainfall example and reproducibility}
+Let $\mathcal U$ be uniform over all 16 four-day wet/dry paths (one denotes wet). Set
+\[
+ \begin{split}
+ p&=0.2\mathcal U+0.4\delta_{1100}+0.4\delta_{0011},\\
+ q&=0.2\mathcal U+0.4\delta_{1010}+0.4\delta_{0101}.
+ \end{split}
+\]
+Both laws have identical single-day wet probabilities and identical total wet-day count distributions. The probability of at least two consecutive dry days is $0.9$ under $p$ and $0.1$ under $q$. Symmetry and concavity of $\lambda(1-\lambda)J$ (equivalently convexity of $\sum_y p_yq_y/m_y$) yield the maximum at $\lambda=1/2$, with $M=64/85$.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Forecast verification object & Optimal balanced margin\\
+\midrule
+Full trajectory & $\sqrt{64/21}\simeq1.74574$\\
+Two-day dry-spell event & $4/3\simeq1.33333$\\
+Total wet-day count & $0$\\
+Each single-day wet indicator & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplied \texttt{verify.py} compares Eq.~\eqref{eq:main} with an independent constrained optimization for 275 seeded distribution pairs in dimensions 2--12, checks the exact table construction and tests 1,375 randomly generated truth--report pairs against its strong-propriety inequality. These numerical checks supplement the analytic proof. No empirical forecast results are asserted.
+
+\section{Scope}
+The open question of Pic et al.\ is broad. This note resolves only the precise finite-outcome, fixed-candidate standardized-margin problem and illustrates the difference between pair-specific and universal requirements. Focused forecast scoring and censored likelihood methods are already studied \cite{depun}. There is substantial prior art for the component theorems. The bounded literature screen does not establish priority for the combined forecast-specific statement. No claim of globally first discovery, peer review, operational improvement, finite ensemble unbiasedness, or validity of iid standard errors under dependent verification is made. Tailoring a score using realized verification outcomes could bias model comparisons; choice and tuning must be specified ex ante or independently validated.
+
+\paragraph{Attribution.} Jingkun Zhang is the accountable human author. ChatGPT assisted literature screening, mathematical derivation, verification code and drafting. Earlier Astra-assisted research informed the broader program; AI systems are not scholarly authors. Original text and documentation are CC BY 4.0 and original code MIT, only to the extent of rights held.
+
+\begin{thebibliography}{9}
+\bibitem{pic} R. Pic, C. Dombry, P. Naveau and M. Taillardat (2025). Proper scoring rules for multivariate probabilistic forecasts based on aggregation and transformation. ASCMO 11, 23--58. \href{https://doi.org/10.5194/ascmo-11-23-2025}{doi:10.5194/ascmo-11-23-2025}.
+\bibitem{gr} T. Gneiting and A. E. Raftery (2007). Strictly proper scoring rules, prediction, and estimation. JASA 102, 359--378. \href{https://doi.org/10.1198/016214506000001437}{doi:10.1198/016214506000001437}.
+\bibitem{alex} C. Alexander, M. Coulon, Y. Han and X. Meng. Evaluating the discrimination ability of proper multi-variate scoring rules. Annals of Operations Research. \href{https://doi.org/10.1007/s10479-022-04611-9}{doi:10.1007/s10479-022-04611-9}.
+\bibitem{taylor} A. B. Taylor, J. M. Hendrickx and F. Glineur (2017). Smooth strongly convex interpolation and exact worst-case performance of first-order methods. Mathematical Programming. \href{https://arxiv.org/abs/1502.05666}{arXiv:1502.05666}.
+\bibitem{frongillo} R. M. Frongillo and I. A. Kash (2021). General truthfulness characterizations via convex analysis. Games and Economic Behavior 130, 636--662. \href{https://arxiv.org/abs/1211.3043}{arXiv:1211.3043}.
+\bibitem{mpm} G. R. G. Lanckriet, L. El Ghaoui, C. Bhattacharyya and M. I. Jordan (2002). A robust minimax approach to classification. JMLR 3, 555--582.
+\bibitem{reid} M. D. Reid and R. C. Williamson (2011). Information, divergence and risk for binary experiments. JMLR 12, 731--817.
+\bibitem{sason} I. Sason (2020). On relations between the relative entropy and chi-square divergence, generalizations and applications. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7848888/}{PMC7848888}.
+\bibitem{depun} R. F. A. de Punder, C. G. H. Diks, R. J. A. Laeven and D. J. C. van Dijk. Localizing strictly proper scoring rules. \href{https://doi.org/10.1080/01621459.2025.2576189}{doi:10.1080/01621459.2025.2576189}.
+\end{thebibliography}
+\end{document}

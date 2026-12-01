@@ -1,0 +1,5 @@
+random pairs: 275 max attainment discrepancy: 1.1102230246251565e-15 max independent numerical optimization discrepancy: 8.881784197001252e-16
+dry-spell probability 0.9000000000000001 0.1
+full optimum 1.7457431218879396
+event optimum 1.3333333333333335
+PASS

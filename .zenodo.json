@@ -1,0 +1,23 @@
+{
+  "title": "Exact discrimination bounds for strictly proper scores on finite precipitation trajectories",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>Exact finite score-table extension and an attained balanced standardized score-difference bound for two positive candidate laws; equality criterion under deterministic rainfall aggregation. A finite forecast-verification synthesis of established convex interpolation and binary experiment ideas, motivated by Pic et al. (2025), not a solution of their broad open question or a global priority claim.</p><p>Jingkun Zhang is the accountable human author. ChatGPT assisted proofs, research and drafting; earlier Astra-assisted work informed the broader program. AI collaborators are not scholarly authors.</p><p>Original text CC BY 4.0; original code MIT, to the extent rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "probabilistic forecasts",
+    "proper scoring rules",
+    "precipitation",
+    "discrimination",
+    "aggregation"
+  ]
+}

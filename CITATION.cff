@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research note and reproducibility package."
+title: "Exact discrimination bounds for strictly proper scores on finite precipitation trajectories"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/finite-precipitation-score-discrimination"
+abstract: "Exact finite score-table extension and an attained balanced standardized score-difference bound for two positive candidate laws; equality criterion under deterministic rainfall aggregation. A finite forecast-verification synthesis of established convex interpolation and binary experiment ideas, motivated by Pic et al. (2025), not a solution of their broad open question or a global priority claim."
